@@ -1,0 +1,42 @@
+id = "t01-scan-docx"
+title = "扫描 DOCX 输出 scan JSON"
+timeout_s = 240
+prompt = """
+帮我对工作区的 paper_a.docx 做一次论文 AI 写作风险自查。先完成第一步：生成段落扫描结果并保存到 out/scan.json。只做扫描这一步，不用判断段落或生成报告。
+"""
+
+[[file]]
+src = "fixtures/paper_a.docx"
+dst = "paper_a.docx"
+
+[[check]]
+type = "file_exists"
+path = "out/scan.json"
+
+[[check]]
+type = "json_expr"
+path = "out/scan.json"
+name = "scan-contract"
+expr = 'isinstance(data, dict) and data.get("tool") == "AI-check" and isinstance(data.get("schemaVersion"), int) and data["schemaVersion"] >= 1 and data.get("sourceFormat") == "docx"'
+message = 'scan JSON contract: tool=="AI-check", schemaVersion>=1, sourceFormat=="docx"'
+
+[[check]]
+type = "json_expr"
+path = "out/scan.json"
+name = "chunks-and-fields"
+expr = 'len(data.get("chunks", [])) >= 8 and all(isinstance(c.get("textHash"), str) and isinstance(c.get("traceFeatures"), dict) and isinstance(c.get("chapterTitle"), str) for c in data["chunks"])'
+message = "expected >= 8 chunks, each carrying textHash / traceFeatures / chapterTitle"
+
+[[check]]
+type = "json_expr"
+path = "out/scan.json"
+name = "skipped-kinds"
+expr = '{"references", "acknowledgements", "keywords", "appendix"} <= {s.get("kind") for s in data.get("skipped", [])}'
+message = "references / acknowledgements / keywords / appendix must be listed as skipped"
+
+[[check]]
+type = "json_expr"
+path = "out/scan.json"
+name = "skipped-not-chunked"
+expr = 'all("参考文献" not in c["text"] and "关键词" not in c["text"] and "致谢" not in c["text"] for c in data["chunks"])'
+message = "references / keywords / acknowledgements must not appear as judged chunks"

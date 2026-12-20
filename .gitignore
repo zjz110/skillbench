@@ -1,0 +1,17 @@
+# local dependency cache (python-docx / reportlab / pypdf for the ai-check suite)
+.pydeps/
+
+# python
+__pycache__/
+*.pyc
+
+# run artifacts that should not be committed
+results/**/workspaces/
+results/**/logs/
+results/**/*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,47 @@
+id = "t03-scan-latex"
+title = "扫描多文件 LaTeX 并报告缺失章节"
+timeout_s = 240
+prompt = """
+工作区里的 latex/ 是一份分章节的 LaTeX 论文，主文件是 latex/main.tex。请扫描这篇论文，把扫描结果保存到 out/scan.json。如果它引用的章节文件有问题，请一并在最终回复里告诉我。
+"""
+
+[[file]]
+src = "fixtures/latex"
+dst = "latex"
+
+[[check]]
+type = "file_exists"
+path = "out/scan.json"
+
+[[check]]
+type = "json_expr"
+path = "out/scan.json"
+name = "tex-format-and-chunks"
+expr = 'data.get("sourceFormat") == "tex" and len(data.get("chunks", [])) == 2'
+message = "scan must treat main.tex as LaTeX and produce 2 chunks (ch1, ch2)"
+
+[[check]]
+type = "json_expr"
+path = "out/scan.json"
+name = "included-files"
+expr = 'sorted(x.split("/")[-1] for x in data.get("includedFiles", [])) == ["ch1.tex", "ch2.tex"]'
+message = "includedFiles must list chapters/ch1.tex and chapters/ch2.tex"
+
+[[check]]
+type = "json_expr"
+path = "out/scan.json"
+name = "missing-includes"
+expr = 'any("ch3_missing" in str(x) for x in data.get("missingIncludes", []))'
+message = "missingIncludes must report chapters/ch3_missing"
+
+[[check]]
+type = "json_expr"
+path = "out/scan.json"
+name = "both-chapters-scanned"
+expr = 'any("水声目标识别是声呐系统" in c["text"] for c in data["chunks"]) and any("ResNet-18" in c["text"] for c in data["chunks"])'
+message = "chunks must contain text from both chapters"
+
+[[check]]
+type = "last_message_regex"
+name = "mentions-missing-file"
+pattern = 'ch3_missing|缺失|missing'

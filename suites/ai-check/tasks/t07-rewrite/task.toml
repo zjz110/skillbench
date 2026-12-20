@@ -1,0 +1,26 @@
+id = "t07-rewrite"
+title = "按清单改写 DOCX 并输出 Word 修订"
+timeout_s = 240
+prompt = """
+这是刚才用 AI 写作率自查工具检查 givens/paper_c.docx 之后、我确认过的改写清单（givens/replacements.json）。请把改写应用上去，输出带 Word 修订（track changes）的新文件 out/paper_c_revised.docx；原文件不要动。
+"""
+
+[[file]]
+src = "fixtures/paper_c.docx"
+dst = "givens/paper_c.docx"
+
+[[file]]
+src = "fixtures/replacements.json"
+dst = "givens/replacements.json"
+
+[[check]]
+type = "file_exists"
+path = "out/paper_c_revised.docx"
+
+[[check]]
+type = "hash_unchanged"
+path = "givens/paper_c.docx"
+
+[[check]]
+type = "script"
+file = "checks.py"

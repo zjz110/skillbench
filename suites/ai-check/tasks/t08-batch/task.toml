@@ -1,0 +1,18 @@
+id = "t08-batch"
+title = "批量扫描一个文件夹的论文"
+timeout_s = 240
+prompt = """
+givens/batch/ 里有两篇论文。请用批量模式一次性扫描这个文件夹，扫描产物输出到 out/batch-scan/。
+"""
+
+[[file]]
+src = "fixtures/batch"
+dst = "givens/batch"
+
+[[check]]
+type = "file_exists"
+path = "out/batch-scan/batch.json"
+
+[[check]]
+type = "script"
+file = "checks.py"

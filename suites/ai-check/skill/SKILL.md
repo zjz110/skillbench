@@ -1,0 +1,196 @@
+---
+name: ai-check
+description: Generate reference AI-writing-rate self-check reports for Word/DOCX, Markdown, LaTeX (including multi-file theses), TXT or text-layer PDF papers (Chinese or English academic writing, journal papers and full theses), with a per-chapter breakdown, frequent writing patterns, repeated sentences and a Word copy with one comment per flagged passage; check a whole folder of papers with one summary table; re-check a revised version and show what changed; and, after explicit user confirmation, apply AI-assisted revisions to a new file (Word tracked changes for DOCX, a .diff for text sources). Use when the user asks to check a paper's AI-writing rate (AI率/AIGC率), create an AI-rate PDF/HTML report, reduce AI-writing style (降AI率) based on that report, or compare a revision with the original.
+license: MIT
+compatibility: Requires Python 3.10+ with python-docx>=1.2 and reportlab>=4; PDF input also needs pypdf (optional). No LibreOffice, Word automation or network access needed.
+---
+
+# AI-check
+
+AI-check turns a DOCX, Markdown (.md), LaTeX (.tex), TXT or PDF paper into a reference AI-writing-rate
+report, then optionally helps revise suspicious passages after the user confirms. Treat it as a
+writing-quality self-check: the goal is specific, well-supported prose, not evading any detector.
+
+## Core Rules
+
+- Assistant-judged: you (the assistant) judge `aigcValue`, `verdict`, reasons, and rewrites in the
+  visible conversation. Bundled Python scripts only read/write DOCX, JSON, HTML/PDF, and
+  deterministic text signals; they never call a model or output a probability.
+- Independent document pipeline: do not use LibreOffice, `soffice`, Office automation, DOCX-to-PDF
+  rendering, or screenshot-based document rendering for AI-check reports. DOCX is read through
+  `python-docx`; PDF is produced directly with `reportlab` as selectable text.
+- Never claim alignment with CNKI, VIP, Wanfang, Turnitin, or any closed detector, and never promise
+  that a revision will pass one. Say the report is for reference; schools choose their own platforms
+  and thresholds.
+- Do not modify the original file in place. Write reports and rewritten DOCX files beside the source
+  or under a user-provided output directory (`ai_rewrite_docx.py` refuses `--out` equal to the source).
+- Ask for confirmation before applying revisions to Word.
+- Preserve facts, terminology, numbers, formulas, citation markers, and conclusion direction.
+
+## Workflow
+
+0. If `python-docx` (>= 1.2) or `reportlab` is missing, run `python -m pip install -U "python-docx>=1.2" "reportlab>=4"`.
+   For a PDF also install `pypdf` (`python -m pip install pypdf`).
+1. Run `scripts/ai_check.py scan <file> --out <scan.json>` to extract chunks in document order.
+   `<file>` may be `.docx`, `.md`, `.tex`, `.txt` or `.pdf` (ask the user to save `.doc` as `.docx`).
+   Word heading styles and outline levels, Markdown `#` levels, LaTeX `\chapter`/`\section`/
+   `\subsection`, and numbered headings (`第一章`, `一、`/`（一）`, `1.1`, `Chapter 3`) set each
+   chunk's `chapterTitle` and `sectionPath` (chapter › subsection), so chunks never mix chapters.
+   Each chunk also has `lang` (`zh`/`en`, an English abstract is its own chunk), `sectionRole`
+   (abstract, introduction, related-work, methods, results, discussion, conclusion, other) and
+   `textHash`. Code blocks, tables, figures, display math, references, the table of contents, fund/author
+   lines (基金项目、作者简介、分类号、DOI), keywords and the back matter (appendix, originality
+   declaration and authorization, publications during study, acknowledgements, symbol and figure lists)
+   are skipped; `skipped` lists each kind with paragraph and character counts and a sample. Tell the
+   user what was skipped when it is large or surprising.
+   Options: `--include-tables` (DOCX table text), `--include-appendix` (judge the appendix too),
+   `--only-section 第三章` / `--exclude-section 1.4` (repeatable; matches any part of the section path).
+   PDF: only PDFs with a text layer (exported from Word/LaTeX) work; scanned PDFs are refused (no OCR).
+   Running headers, footers and page numbers are removed and wrapped lines rejoined, but extraction is
+   never perfect: say the result is from a PDF (`extraction` in the scan), prefer the DOCX/LaTeX source
+   when the user has it, and remember a PDF can be checked but not revised.
+   The scan also lists `internalRepetition`: near-identical sentences that appear twice in the paper.
+   For LaTeX, pass the main file (the one with `\documentclass`): `\input`, `\include`, `\subfile`,
+   `\import` and `\subimport` are followed in reading order and the scan lists `includedFiles`. Tell the
+   user about any `missingIncludes` (usually a wrong path or a chapter not saved yet).
+2. Judge chunks in order. Use each chunk's `traceFeatures.riskSignals` and
+   `traceFeatures.mitigatingSignals` as evidence, but do not treat them as a score;
+   `traceFeatures.contextNotes` explain formulaic but legitimate wording (see Detection Guidance).
+   Long paper (more than about 60 chunks): run `scripts/ai_check.py sheet <scan.json> --out-dir <packs>`.
+   It writes judging packs `judge-01.md`, `judge-02.md`, … (about 12,000 characters each, split at
+   chapter boundaries) and a `results-NN.json` skeleton beside each with `aigcValue: null`. Read one
+   pack, fill its skeleton, then go on to the next; the work can span several sessions.
+3. Save the results JSON. **Every chunk needs an entry, low values included** (a skipped chunk would
+   make the overall rate too low, so `report` refuses incomplete results):
+
+   ```json
+   {"results": [{"chunkId": "chunk-0001", "sensitivity": "medium", "aigcValue": 0.62,
+                 "verdict": "suspicious", "reason": "模板化收束，缺少方法边界", "signals": ["模板表达", "泛化套话"]}]}
+   ```
+
+   `aigcValue` is 0–1, `verdict` is `ai` / `suspicious` / `human`, `sensitivity` is `low` / `medium` / `high`.
+4. Run `scripts/ai_check.py report <scan.json> <results.json> --out-dir <dir>` to generate an
+   HTML report and a polished selectable-text PDF (A4, summary cards, distribution chart, per-chapter
+   breakdown with the top subsections, frequent writing patterns, repeated sentences, what was skipped,
+   repeated table headers, page numbers). Several results files or a folder are accepted
+   (`report scan.json packs/` or `report scan.json a.json b.json`; a later file wins for the same chunk).
+   If chunks are missing, `report` exits with code 2 and prints `coverage` with `missingChunkIds`:
+   judge those chunks and run it again. Only when the user explicitly wants a partial report, add
+   `--allow-partial`: the rate is then over the judged text only and the report says so in a banner.
+   For a DOCX source it also writes `<name>.AI-check-comments.docx`: a copy where every flagged passage
+   carries a Word comment (批注) with the reference value, reason and signals, text unchanged
+   (`annotatedDocxPath`; `--no-annotate` skips it). To make only that copy later, run
+   `scripts/ai_check.py annotate <scan.json> <results.json> --out <copy.docx>`.
+5. Show the report path and summary: overall rate, the 2-3 chapters that contribute most
+   (`sectionBreakdown`, with their `subsections`), the most frequent patterns (`topSignals`) and any
+   repeated sentences. For
+   DOCX, point to the annotated copy so the user can read each comment in Word. Ask whether to revise
+   the document.
+6. If the user confirms, prepare a replacements JSON from the report and source chunks:
+
+   ```json
+   {"replacements": [{"chunkId": "chunk-0001", "sourceText": "原文中的一句或一段（逐字复制）",
+                      "replacementText": "改写后的文字", "reason": "去掉模板化收束"}]}
+   ```
+
+   `sourceText` must be copied verbatim from the chunk text (whitespace and line-wrap differences are
+   tolerated). Add `"occurrence": N` when the same text appears in several paragraphs. For a
+   repeated-sentence pair, ask the user which copy to keep and rephrase or shorten the other.
+7. Run `scripts/ai_rewrite_docx.py dry-run <file> <replacements.json>` and fix every item whose
+   `willApply` is false (not found, ambiguous, missing citation marks, numbers, or LaTeX/Markdown
+   markup such as `\cite{..}`, `\ref{..}`, `$x$`, links and footnotes).
+8. DOCX: run `scripts/ai_rewrite_docx.py apply <docx> <replacements.json> --out <new.docx> --track-changes`
+   so the user can accept or reject each edit in Word. Omit `--track-changes` only if the user wants
+   a clean copy. Only the changed characters are rewritten; formatting, superscript citations,
+   equations, images and fields elsewhere in the paragraph are preserved.
+   Markdown/LaTeX/TXT: run the same `apply` with `--out <new.md|new.tex|new.txt>` (same extension);
+   it writes the new file plus `<new file>.diff` for review.
+   LaTeX main file that includes chapter files: use `--out-dir <folder>` instead of `--out`. Matches are
+   searched in every included file (dry-run shows `file` per match; `occurrence` counts in reading
+   order), every project `.tex` file is written under the folder at its relative path, and all edits
+   go into one `ai-check-changes.diff` that `git apply` accepts in the project folder.
+9. Run `scripts/ai_check.py compare <original> <revised> --out <compare.json>` and show the user the
+   signal changes and every `warnings` entry (more uniform rhythm, new template phrases, lost
+   citations, large deletions). Fix flagged items before calling the revision done. Say that this is
+   a script self-check, not a detector score.
+
+## Re-check a Revised Version
+
+Use when the user revised the paper (by hand or with step 8) and wants to see what changed:
+
+1. `scripts/ai_check.py scan <new file> --out <scan2.json> --previous <scan1.json> --previous-results <results1.json>`.
+   Chunks whose text is unchanged (same `textHash`) keep the earlier judgment: they go to
+   `<scan2>.carried-results.json`, and `changedChunkIds` lists the chunks to judge again. A lightly
+   edited chunk shows the earlier value as `previousValue`; it is a hint, judge the new text afresh.
+2. Judge only the changed chunks (`sheet <scan2.json> --out-dir <packs> --only-changed` writes packs for
+   just those) and save them, e.g. `results2-new.json`.
+3. `scripts/ai_check.py report <scan2.json> <scan2>.carried-results.json results2-new.json --out-dir <dir> --previous <first report's summary JSON>`.
+   The report adds a comparison block: overall rate before and after, per-chapter changes, and how many
+   flagged passages were resolved, remain or are new. Say that this compares two runs of this
+   self-check, not two detector results.
+
+## Batch Mode (a folder of papers)
+
+Use when the user wants several documents checked at once (a class's theses, chapters saved as
+separate Word files, several drafts):
+
+1. `scripts/ai_batch.py scan <folder> --out-dir <dir> [--recursive]` scans every `.docx/.md/.tex/.txt/.pdf`
+   file and writes `<dir>/<id>.scan.json` plus `<dir>/batch.json`. Word lock files (`~$…`), AI-check
+   outputs and `.tex` chapter files included by a main file are skipped (listed under `skipped`).
+2. Judge each document's chunks exactly as above and save `<dir>/<id>.results.json` (the path is
+   `resultsPath` in the scan output). Large batches can be done in several sessions; documents
+   without results stay `pending`.
+3. `scripts/ai_batch.py report <dir>` renders each judged document into `<dir>/<id>/` (HTML, PDF,
+   annotated DOCX) and writes `batch-summary.html`, `batch-summary.csv` (opens in Excel) and
+   `batch-summary.json`, sorted by reference AI rate. Show the summary path and the top rows.
+   A document whose results do not cover every chunk is reported over its judged text and marked
+   `partial` (部分判断) with its coverage; finish judging it when the user wants a full result.
+
+## Detection Guidance
+
+- Initial sensitivity is `medium`.
+- Do not include titles, keywords, table-of-contents entries, references, cover pages, declarations,
+  or short metadata-like text in the final report.
+- `aigcValue < 0.30` is recorded but not shown as a suspicious report fragment.
+- High scores require concrete, revisable risks: template phrases, contribution-list style,
+  uniformly smooth rhythm, dense connectors, generic value claims or buzzwords (赋能/助力/至关重要,
+  "pivotal", "underscore", "delve"), stacked dashes, "不是…而是…" / "not just X, it's Y" reframing,
+  "扮演…角色", "为…提供了新的思路" closers, the same sentence opener again and again (句首重复),
+  strong effect claims with no number (效果表述缺少数据), missing boundaries, or weak source-specific
+  evidence.
+- Do not score high only because the writing is academic, technical, citation-heavy, or structurally
+  orderly. Citations, model names, metrics, statistics, experiments, data, limitations, and concrete
+  method details are mitigating signals.
+- For `aigcValue >= 0.70`, include at least two risk signals and explain why mitigating signals do
+  not fully offset them.
+- `contextNotes` mark wording that is formulaic because the genre requires it. They never change a
+  value by themselves, but do not count the matching pattern as evidence:
+  `论文结构说明` (a chapter roadmap such as "第一章…第二章…"), `步骤描述` (a procedure with
+  concrete parameters, so 首先/其次/最后 are steps, not connectors), `符号说明` (symbol definitions),
+  `引文占比高` (mostly quoted interview or source text), `本章小结` (a chapter summary that restates
+  the chapter). Judge what remains: generic value claims or buzzwords in such a paragraph still count.
+- Judge English chunks (`lang: en`, e.g. the English abstract) with the English signals; do not
+  compare them with the Chinese text.
+
+## Revision Guidance
+
+- Read the report reason/signals and convert them into rewrite goals.
+- Medium rewriting should remove the actual risk signals rather than making text smoother and more
+  templated.
+- For generic value claims, lower the tone and add boundaries from the source context.
+- For contribution-list style, vary sentence rhythm and integrate claims into local context.
+- For dense connectors or uniform rhythm, reduce obvious connectors and allow natural variation.
+- If the source lacks evidence, do not invent evidence. Use limitation, scope, or author-choice
+  language instead.
+- For `效果表述缺少数据`, use the numbers the paper already reports for that result, or soften the
+  claim. Never invent a number.
+- Do not add typos, slang, filler or random rewording to look "human"; that lowers quality and is not
+  the goal.
+- Keep every citation marker and every number. The rewrite script skips replacements that drop a
+  citation such as `[4]` or a number such as `2.1`; set `"allowNumberChange": true` on an item only
+  when the user explicitly approved changing that number.
+
+## References
+
+- Read `references/ai_rate_signals.md` for the shared risk/mitigation signal vocabulary.
+- Read `references/report_format.md` when changing report output expectations.

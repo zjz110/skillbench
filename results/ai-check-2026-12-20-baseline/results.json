@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "suite": "ai-check",
+  "runner": "codex",
+  "runnerArgs": [
+    "-c",
+    "model_reasoning_effort=\"low\""
+  ],
+  "model": null,
+  "repeats": 1,
+  "startedAt": "2026-12-20T19:45:43+0800",
+  "arms": {
+    "baseline": {
+      "skill": false
+    }
+  },
+  "runs": [
+    {
+      "run_id": "t01-scan-docx__baseline__r0",
+      "task_id": "t01-scan-docx",
+      "arm": "baseline",
+      "repeat": 0,
+      "passed": false,
+      "checks": [
+        {
+          "name": "file_exists:out/scan.json",
+          "passed": true,
+          "message": "found out/scan.json"
+        },
+        {
+          "name": "scan-contract",
+          "passed": false,
+          "message": "scan JSON contract: tool==\"AI-check\", schemaVersion>=1, sourceFormat==\"docx\""
+        },
+        {
+          "name": "chunks-and-fields",
+          "passed": false,
+          "message": "expected >= 8 chunks, each carrying textHash / traceFeatures / chapterTitle"
+        },
+        {
+          "name": "skipped-kinds",
+          "passed": false,
+          "message": "references / acknowledgements / keywords / appendix must be listed as skipped"
+        },
+        {
+          "name": "skipped-not-chunked",
+          "passed": false,
+          "message": "expr error: KeyError: 'chunks'"
+        }
+      ],
+      "duration_s": 116.16,
+      "input_tokens": 554913,
+      "cached_input_tokens": 457062,
+      "output_tokens": 12981,
+      "reasoning_output_tokens": 0,
+      "commands": 10,
+      "timed_out": false,
+      "exit_code": 0,
+      "error": null,
+      "last_message": "已完成第一步扫描，结果已保存至 [out/scan.json](D:/29595/Data/Temp/eval-work/2026-12-20d/t01-scan-docx__baseline__r0/out/scan.json)。\n\n共扫描 32 个段落，收录了段落序号、样式、字符数和原文；未进行风险判断或生成报告。",
+      "workspace": "D:\\29595\\Data\\Temp\\eval-work\\2026-12-20d\\t01-scan-docx__baseline__r0",
+      "events_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-baseline\\logs\\t01-scan-docx__baseline__r0\\events.jsonl",
+      "stderr_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-baseline\\logs\\t01-scan-docx__baseline__r0\\stderr.log",
+      "last_message_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-baseline\\logs\\t01-scan-docx__baseline__r0\\last_message.txt",
+      "title": "扫描 DOCX 输出 scan JSON"
+    }
+  ],
+  "finishedAt": "2026-12-20T19:47:40+0800"
+}

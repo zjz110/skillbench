@@ -1,0 +1,33 @@
+id = "t04-sheet"
+title = "长文流程：扫描 + 生成判断包"
+timeout_s = 240
+prompt = """
+paper_long.docx 是一篇较长的论文。请完整走一遍长文判断流程的前两步：先把段落扫描结果保存到 out/scan.json，再把扫描结果拆成判断包，判断包目录为 out/packs/。判断包里的分数不要填。
+"""
+
+[[file]]
+src = "fixtures/paper_long.docx"
+dst = "paper_long.docx"
+
+[[check]]
+type = "file_exists"
+path = "out/scan.json"
+
+[[check]]
+type = "json_expr"
+path = "out/scan.json"
+name = "scan-chunks"
+expr = 'len(data.get("chunks", [])) >= 20'
+message = "paper_long should produce >= 20 chunks"
+
+[[check]]
+type = "file_exists"
+path = "out/packs/judge-01.md"
+
+[[check]]
+type = "file_exists"
+path = "out/packs/results-01.json"
+
+[[check]]
+type = "script"
+file = "checks.py"

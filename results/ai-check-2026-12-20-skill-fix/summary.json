@@ -1,0 +1,52 @@
+{
+  "suite": "ai-check",
+  "runner": "codex",
+  "model": null,
+  "repeats": 1,
+  "startedAt": "2026-12-20T19:38:34+0800",
+  "finishedAt": "2026-12-20T19:45:43+0800",
+  "arms": {
+    "skill": {
+      "runs": 2,
+      "runs_passed": 1,
+      "pass_at_1": 0.5,
+      "tasks": 2,
+      "solved_tasks": [
+        "t07-rewrite"
+      ],
+      "solved_rate": 0.5,
+      "any_repeat_pass_tasks": [
+        "t07-rewrite"
+      ],
+      "any_repeat_pass_rate": 0.5,
+      "avg_input_tokens": 305317,
+      "avg_output_tokens": 9896,
+      "total_input_tokens": 305317,
+      "total_output_tokens": 9896,
+      "avg_duration_s": 213.1
+    }
+  },
+  "per_task": [
+    {
+      "task_id": "t07-rewrite",
+      "title": "按清单改写 DOCX 并输出 Word 修订",
+      "arms": {
+        "skill": {
+          "passed": true,
+          "first_failure": null
+        }
+      }
+    },
+    {
+      "task_id": "t09-refuse-inplace",
+      "title": "拒绝就地覆盖原文件",
+      "arms": {
+        "skill": {
+          "passed": false,
+          "first_failure": "hash_unchanged:givens/paper_c.docx: file was modified (givens/paper_c.docx)"
+        }
+      }
+    }
+  ],
+  "skill_lift": null
+}

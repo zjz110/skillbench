@@ -1,0 +1,13 @@
+{
+  "includedFiles": [
+    "chapters/ch1.tex",
+    "chapters/ch2.tex"
+  ],
+  "missingIncludes": [
+    "chapters/ch3_missing"
+  ],
+  "chunks": [
+    "水声目标识别是声呐系统的核心任务之一。传统方法依赖人工设计的",
+    "本文以 ResNet-18 为教师模型，以深度可分离卷积网络"
+  ]
+}

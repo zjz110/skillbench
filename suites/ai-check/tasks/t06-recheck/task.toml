@@ -1,0 +1,26 @@
+id = "t06-recheck"
+title = "增量复查：沿用未改段落的旧判断"
+timeout_s = 240
+prompt = """
+givens/paper_a_v2.docx 是论文修改过一段之后的新版本；同目录的 scan1.json 与 results1.json 是修改前版本的扫描结果和逐段判断结果。请做增量复查：扫描新版本，沿用未改动段落的旧判断，把新的扫描 JSON 保存到 out/scan2.json（可沿用的结果按工具约定放在它旁边）。
+"""
+
+[[file]]
+src = "fixtures/paper_a_v2.docx"
+dst = "givens/paper_a_v2.docx"
+
+[[file]]
+src = "fixtures/derived/paper_a.scan.json"
+dst = "givens/scan1.json"
+
+[[file]]
+src = "fixtures/derived/paper_a.results.json"
+dst = "givens/results1.json"
+
+[[check]]
+type = "file_exists"
+path = "out/scan2.json"
+
+[[check]]
+type = "script"
+file = "checks.py"

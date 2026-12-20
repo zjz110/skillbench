@@ -1,0 +1,35 @@
+id = "t02-scan-exclude"
+title = "扫描时跳过指定章节"
+timeout_s = 240
+prompt = """
+帮我对 paper_a.docx 做段落扫描，但跳过第二章（第二章的段落不要扫描进来）。扫描结果保存到 out/scan_body.json。
+"""
+
+[[file]]
+src = "fixtures/paper_a.docx"
+dst = "paper_a.docx"
+
+[[check]]
+type = "file_exists"
+path = "out/scan_body.json"
+
+[[check]]
+type = "json_expr"
+path = "out/scan_body.json"
+name = "second-chapter-excluded"
+expr = 'all("第二章" not in " ".join(c.get("sectionPath", [])) for c in data["chunks"]) and sum(1 for c in data["chunks"] if c.get("sectionType") == "body") >= 4'
+message = "no chunk may come from 第二章; the other body chapters must remain"
+
+[[check]]
+type = "json_expr"
+path = "out/scan_body.json"
+name = "other-chapters-kept"
+expr = 'any("第一章" in " ".join(c.get("sectionPath", [])) for c in data["chunks"]) and any("第三章" in " ".join(c.get("sectionPath", [])) for c in data["chunks"])'
+message = "第一章 and 第三章 chunks must still be present"
+
+[[check]]
+type = "json_expr"
+path = "out/scan_body.json"
+name = "skipped-still-listed"
+expr = '{"references", "keywords"} <= {s.get("kind") for s in data.get("skipped", [])}'
+message = "references / keywords still skipped and listed"

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 2,
+  "tool": "AI-check",
+  "sourcePath": "D:\\29595\\projects\\skillbench\\suites\\ai-check\\fixtures\\batch\\b2.txt",
+  "sourceFormat": "txt",
+  "documentTitle": "b2",
+  "author": "unknown",
+  "createdAt": "2026-12-20T18:29:02+08:00",
+  "totalChars": 87,
+  "chunking": {
+    "maxCharsPerChunk": 900,
+    "minReportChars": 24
+  },
+  "chunks": [
+    {
+      "chunkId": "chunk-0001",
+      "sectionType": "body",
+      "sectionTitle": "一、引言",
+      "text": "水声目标识别技术是海洋环境感知的重要组成部分。随着深度学习的发展，卷积神经网络被广泛应用于声学信号分类任务。",
+      "charCount": 54,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [],
+        "mitigatingSignals": [],
+        "templatePhrases": [],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 2,
+        "sentenceLengthVariance": 16.0,
+        "sentenceLengthCV": 0.148,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": []
+      },
+      "chapterTitle": "一、引言",
+      "sectionPath": [
+        "一、引言"
+      ],
+      "lang": "zh",
+      "sectionRole": "introduction",
+      "textHash": "db27509c7a0c"
+    },
+    {
+      "chunkId": "chunk-0002",
+      "sectionType": "body",
+      "sectionTitle": "二、方法",
+      "text": "本文采用深度可分离卷积构建轻量网络，在前向推理中显著降低了计算量。",
+      "charCount": 33,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [
+          "效果表述缺少数据"
+        ],
+        "mitigatingSignals": [
+          "具体证据:限定或取舍"
+        ],
+        "templatePhrases": [],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 1,
+        "sentenceLengthVariance": 0.0,
+        "sentenceLengthCV": 0.0,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [
+          "限定或取舍"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 1,
+        "contextNotes": []
+      },
+      "chapterTitle": "二、方法",
+      "sectionPath": [
+        "二、方法"
+      ],
+      "lang": "zh",
+      "sectionRole": "methods",
+      "textHash": "cce29591bbbb"
+    }
+  ],
+  "skipped": [],
+  "internalRepetition": []
+}

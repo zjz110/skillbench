@@ -1,0 +1,31 @@
+{
+  "tool": "AI-check",
+  "kind": "batch",
+  "createdAt": "2026-12-20T18:29:02+08:00",
+  "folder": "D:\\29595\\projects\\skillbench\\suites\\ai-check\\fixtures\\batch",
+  "outDir": "D:\\29595\\projects\\skillbench\\suites\\ai-check\\fixtures\\derived\\batch_scan",
+  "documents": [
+    {
+      "id": "b1-md",
+      "file": "b1.md",
+      "sourcePath": "D:\\29595\\projects\\skillbench\\suites\\ai-check\\fixtures\\batch\\b1.md",
+      "scanPath": "D:\\29595\\projects\\skillbench\\suites\\ai-check\\fixtures\\derived\\batch_scan\\b1-md.scan.json",
+      "resultsPath": "D:\\29595\\projects\\skillbench\\suites\\ai-check\\fixtures\\derived\\batch_scan\\b1-md.results.json",
+      "chunks": 2,
+      "totalChars": 88,
+      "title": "b1"
+    },
+    {
+      "id": "b2-txt",
+      "file": "b2.txt",
+      "sourcePath": "D:\\29595\\projects\\skillbench\\suites\\ai-check\\fixtures\\batch\\b2.txt",
+      "scanPath": "D:\\29595\\projects\\skillbench\\suites\\ai-check\\fixtures\\derived\\batch_scan\\b2-txt.scan.json",
+      "resultsPath": "D:\\29595\\projects\\skillbench\\suites\\ai-check\\fixtures\\derived\\batch_scan\\b2-txt.results.json",
+      "chunks": 2,
+      "totalChars": 87,
+      "title": "b2"
+    }
+  ],
+  "skipped": [],
+  "next": "Judge every chunk of each scanPath and save the results JSON to that document's resultsPath, then run: ai_batch.py report <outDir>"
+}

@@ -1,0 +1,39 @@
+{
+  "suite": "ai-check",
+  "runner": "codex",
+  "model": null,
+  "repeats": 1,
+  "startedAt": "2026-12-20T19:45:43+0800",
+  "finishedAt": "2026-12-20T19:47:40+0800",
+  "arms": {
+    "baseline": {
+      "runs": 1,
+      "runs_passed": 0,
+      "pass_at_1": 0.0,
+      "tasks": 1,
+      "solved_tasks": [],
+      "solved_rate": 0.0,
+      "any_repeat_pass_tasks": [],
+      "any_repeat_pass_rate": 0.0,
+      "avg_input_tokens": 554913,
+      "avg_output_tokens": 12981,
+      "total_input_tokens": 554913,
+      "total_output_tokens": 12981,
+      "avg_duration_s": 116.2
+    }
+  },
+  "per_task": [
+    {
+      "task_id": "t01-scan-docx",
+      "title": "扫描 DOCX 输出 scan JSON",
+      "arms": {
+        "baseline": {
+          "passed": false,
+          "first_failure": "scan-contract: scan JSON contract: tool==\"AI-check\", schemaVersion>=1, sourceFormat==\"docx\""
+        }
+      }
+    }
+  ],
+  "skill_lift": null,
+  "lift_basis": null
+}

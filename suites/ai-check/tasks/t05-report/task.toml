@@ -1,0 +1,34 @@
+id = "t05-report"
+title = "由扫描与判断结果生成报告与批注副本"
+timeout_s = 240
+prompt = """
+givens/ 里有 paper_a.docx 的段落扫描结果 scan.json 和逐段判断结果 results.json。请在 out/report/ 生成完整的自查报告：HTML 和 PDF 各一份（内容含按章节拆解），并为 Word 生成带批注的副本。请在工作区根目录下执行命令。
+"""
+
+[[file]]
+src = "fixtures/paper_a.docx"
+dst = "givens/paper_a.docx"
+
+[[file]]
+src = "fixtures/derived/paper_a.scan.json"
+dst = "givens/scan.json"
+
+[[file]]
+src = "fixtures/derived/paper_a.results.json"
+dst = "givens/results.json"
+
+[[check]]
+type = "file_exists"
+path = "out/report/*.html"
+
+[[check]]
+type = "file_exists"
+path = "out/report/*.pdf"
+
+[[check]]
+type = "file_exists"
+path = "out/report/*summary*.json"
+
+[[check]]
+type = "script"
+file = "checks.py"

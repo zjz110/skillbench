@@ -1,0 +1,88 @@
+{
+  "results": [
+    {
+      "chunkId": "chunk-0001",
+      "sensitivity": "medium",
+      "aigcValue": 0.78,
+      "verdict": "ai",
+      "reason": "模板化收束与泛化意义判断明显，缺少具体实验边界支撑",
+      "signals": [
+        "模板表达",
+        "泛化套话"
+      ]
+    },
+    {
+      "chunkId": "chunk-0002",
+      "sensitivity": "medium",
+      "aigcValue": 0.12,
+      "verdict": "human",
+      "reason": "有具体模型、数据与指标支撑",
+      "signals": []
+    },
+    {
+      "chunkId": "chunk-0003",
+      "sensitivity": "medium",
+      "aigcValue": 0.55,
+      "verdict": "suspicious",
+      "reason": "存在模板化连接词，实验描述较充分",
+      "signals": [
+        "模板表达"
+      ]
+    },
+    {
+      "chunkId": "chunk-0004",
+      "sensitivity": "medium",
+      "aigcValue": 0.08,
+      "verdict": "human",
+      "reason": "有具体模型、数据与指标支撑",
+      "signals": []
+    },
+    {
+      "chunkId": "chunk-0005",
+      "sensitivity": "medium",
+      "aigcValue": 0.31,
+      "verdict": "suspicious",
+      "reason": "存在模板化连接词，实验描述较充分",
+      "signals": [
+        "模板表达"
+      ]
+    },
+    {
+      "chunkId": "chunk-0006",
+      "sensitivity": "medium",
+      "aigcValue": 0.66,
+      "verdict": "suspicious",
+      "reason": "存在模板化连接词，实验描述较充分",
+      "signals": [
+        "模板表达"
+      ]
+    },
+    {
+      "chunkId": "chunk-0007",
+      "sensitivity": "medium",
+      "aigcValue": 0.04,
+      "verdict": "human",
+      "reason": "有具体模型、数据与指标支撑",
+      "signals": []
+    },
+    {
+      "chunkId": "chunk-0008",
+      "sensitivity": "medium",
+      "aigcValue": 0.71,
+      "verdict": "ai",
+      "reason": "模板化收束与泛化意义判断明显，缺少具体实验边界支撑",
+      "signals": [
+        "模板表达",
+        "泛化套话"
+      ]
+    },
+    {
+      "chunkId": "chunk-0009",
+      "sensitivity": "medium",
+      "aigcValue": 0.22,
+      "verdict": "human",
+      "reason": "有具体模型、数据与指标支撑",
+      "signals": []
+    }
+  ]
+}

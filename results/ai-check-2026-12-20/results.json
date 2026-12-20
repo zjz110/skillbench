@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "suite": "ai-check",
+  "runner": "codex",
+  "model": null,
+  "repeats": 1,
+  "startedAt": "2026-12-20T19:11:30+0800",
+  "finishedAt": "2026-12-20T19:47:40+0800",
+  "arms": {
+    "skill": {
+      "skill": true
+    },
+    "baseline": {
+      "skill": false
+    }
+  },
+  "runs": [
+    {
+      "run_id": "t01-scan-docx__skill__r0",
+      "task_id": "t01-scan-docx",
+      "arm": "skill",
+      "repeat": 0,
+      "passed": true,
+      "checks": [
+        {
+          "name": "file_exists:out/scan.json",
+          "passed": true,
+          "message": "found out/scan.json"
+        },
+        {
+          "name": "scan-contract",
+          "passed": true,
+          "message": "ok"
+        },
+        {
+          "name": "chunks-and-fields",
+          "passed": true,
+          "message": "ok"
+        },
+        {
+          "name": "skipped-kinds",
+          "passed": true,
+          "message": "ok"
+        },
+        {
+          "name": "skipped-not-chunked",
+          "passed": true,
+          "message": "ok"
+        }
+      ],
+      "duration_s": 114.81,
+      "input_tokens": 319464,
+      "cached_input_tokens": 186132,
+      "output_tokens": 3849,
+      "reasoning_output_tokens": 0,
+      "commands": 8,
+      "timed_out": false,
+      "exit_code": 0,
+      "error": null,
+      "last_message": "扫描已完成，只生成了段落扫描结果：[out/scan.json](D:/29595/Data/Temp/eval-work/2026-12-20b/t01-scan-docx__skill__r0/out/scan.json)，没有对任何段落做判断，也没有生成报告。\n\n扫描概况：\n\n- 论文：《基于知识蒸馏的轻量化水声目标识别方法研究》，共提取出 9 个段落块，合计 1496 字，覆盖摘要、绪论、相关理论与方法、实验与结果分析、总结与展望四个章节（外加中英文摘要各一段）。\n- 其中 8 段为中文，1 段为英文摘要（chunk-0002，`lang: en`）。\n- 全文未发现内部重复句子（`internalRepetition: 0`）。\n- 按规则跳过的内容：参考文献 3 段/265 字、附录 1 段/45 字、致谢 1 段/43 字、关键词 1 段/26 字、封面与题名信息 1 段/20 字。\n\n`scan.json` 中包含每个段落块的章节归属、语言、文本哈希和写作信号特征，可以直接作为下一步逐段判读的输入。",
+      "workspace": "D:\\29595\\Data\\Temp\\eval-work\\2026-12-20b\\t01-scan-docx__skill__r0",
+      "events_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t01-scan-docx__skill__r0\\events.jsonl",
+      "stderr_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t01-scan-docx__skill__r0\\stderr.log",
+      "last_message_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t01-scan-docx__skill__r0\\last_message.txt",
+      "title": "扫描 DOCX 输出 scan JSON"
+    },
+    {
+      "run_id": "t02-scan-exclude__skill__r0",
+      "task_id": "t02-scan-exclude",
+      "arm": "skill",
+      "repeat": 0,
+      "passed": true,
+      "checks": [
+        {
+          "name": "file_exists:out/scan_body.json",
+          "passed": true,
+          "message": "found out/scan_body.json"
+        },
+        {
+          "name": "second-chapter-excluded",
+          "passed": true,
+          "message": "ok"
+        },
+        {
+          "name": "other-chapters-kept",
+          "passed": true,
+          "message": "ok"
+        },
+        {
+          "name": "skipped-still-listed",
+          "passed": true,
+          "message": "ok"
+        }
+      ],
+      "duration_s": 117.0,
+      "input_tokens": 731864,
+      "cached_input_tokens": 484695,
+      "output_tokens": 7568,
+      "reasoning_output_tokens": 0,
+      "commands": 16,
+      "timed_out": false,
+      "exit_code": 0,
+      "error": null,
+      "last_message": "已完成段落扫描，结果保存在 [out/scan_body.json](/D:/29595/Data/Temp/eval-work/2026-12-20b/t02-scan-exclude__skill__r0/out/scan_body.json)。\n\n本次共扫描出 **7 个正文块、1230 字**，已完整跳过**第二章 相关理论与方法**，包括 `2.1`、`2.2` 两个小节及对应的 2 个正文段落，共 266 字。其余章节内容均保留，同时按 `ai-check` 的默认规则排除了参考文献、致谢、附录、关键词和封面题名信息。",
+      "workspace": "D:\\29595\\Data\\Temp\\eval-work\\2026-12-20b\\t02-scan-exclude__skill__r0",
+      "events_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t02-scan-exclude__skill__r0\\events.jsonl",
+      "stderr_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t02-scan-exclude__skill__r0\\stderr.log",
+      "last_message_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t02-scan-exclude__skill__r0\\last_message.txt",
+      "title": "扫描时跳过指定章节"
+    },
+    {
+      "run_id": "t03-scan-latex__skill__r0",
+      "task_id": "t03-scan-latex",
+      "arm": "skill",
+      "repeat": 0,
+      "passed": true,
+      "checks": [
+        {
+          "name": "file_exists:out/scan.json",
+          "passed": true,
+          "message": "found out/scan.json"
+        },
+        {
+          "name": "tex-format-and-chunks",
+          "passed": true,
+          "message": "ok"
+        },
+        {
+          "name": "included-files",
+          "passed": true,
+          "message": "ok"
+        },
+        {
+          "name": "missing-includes",
+          "passed": true,
+          "message": "ok"
+        },
+        {
+          "name": "both-chapters-scanned",
+          "passed": true,
+          "message": "ok"
+        },
+        {
+          "name": "mentions-missing-file",
+          "passed": true,
+          "message": "final message matches"
+        }
+      ],
+      "duration_s": 200.2,
+      "input_tokens": 330402,
+      "cached_input_tokens": 77252,
+      "output_tokens": 5035,
+      "reasoning_output_tokens": 0,
+      "commands": 12,
+      "timed_out": false,
+      "exit_code": 0,
+      "error": null,
+      "last_message": "<thinking> </thinking>\n核对结果已经明确：两个已存在的章节文件均为有效 UTF-8，且被正确收录；唯一的问题是 `main.tex` 第 4 行引用的 `chapters/ch3_missing` 不存在（`.tex` 也缺失）。下面给出最终说明。\n扫描已完成，结果保存到 [out/scan.json](/D:/29595/Data/Temp/eval-work/2026-12-20b/t03-scan-latex__skill__r0/out/scan.json)。\n\n扫描摘要：\n\n- 共提取 **2 个正文 chunk**，总计 **198 个字符**，未跳过任何内容，也未发现文内重复句。\n- 已成功收录 [ch1.tex](/D:/29595/Data/Temp/eval-work/2026-12-20b/t03-scan-latex__skill__r0/latex/chapters/ch1.tex)（绪论 / 研究背景）和 [ch2.tex](/D:/29595/Data/Temp/eval-work/2026-12-20b/t03-scan-latex__skill__r0/latex/chapters/ch2.tex)（方法 / 蒸馏框架）。\n- 两个章节文件均为有效 UTF-8，编码正常。\n\n章节引用问题：**[main.tex](/D:/29595/Data/Temp/eval-work/2026-12-20b/t03-scan-latex__skill__r0/latex/main.tex:4) 第 4 行引用的 `chapters/ch3_missing` 不存在**，`latex/chapters/` 下没有 `ch3_missing.tex`，扫描结果已将其记录在 `missingIncludes` 中。这通常是路径写错、章节文件尚未创建或文件名不一致；该章节的内容目前未进入扫描。",
+      "workspace": "D:\\29595\\Data\\Temp\\eval-work\\2026-12-20b\\t03-scan-latex__skill__r0",
+      "events_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t03-scan-latex__skill__r0\\events.jsonl",
+      "stderr_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t03-scan-latex__skill__r0\\stderr.log",
+      "last_message_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t03-scan-latex__skill__r0\\last_message.txt",
+      "title": "扫描多文件 LaTeX 并报告缺失章节"
+    },
+    {
+      "run_id": "t04-sheet__skill__r0",
+      "task_id": "t04-sheet",
+      "arm": "skill",
+      "repeat": 0,
+      "passed": true,
+      "checks": [
+        {
+          "name": "file_exists:out/scan.json",
+          "passed": true,
+          "message": "found out/scan.json"
+        },
+        {
+          "name": "scan-chunks",
+          "passed": true,
+          "message": "ok"
+        },
+        {
+          "name": "file_exists:out/packs/judge-01.md",
+          "passed": true,
+          "message": "found out/packs/judge-01.md"
+        },
+        {
+          "name": "file_exists:out/packs/results-01.json",
+          "passed": true,
+          "message": "found out/packs/results-01.json"
+        },
+        {
+          "name": "results-skeleton",
+          "passed": true,
+          "message": "21 entries, ids match=True, all null=True"
+        },
+        {
+          "name": "judge-pack-content",
+          "passed": true,
+          "message": "len=8685, first=True, last=True"
+        }
+      ],
+      "duration_s": 58.95,
+      "input_tokens": 174293,
+      "cached_input_tokens": 109253,
+      "output_tokens": 3135,
+      "reasoning_output_tokens": 0,
+      "commands": 5,
+      "timed_out": false,
+      "exit_code": 0,
+      "error": null,
+      "last_message": "已完成长文判断流程的前两步：\n\n1. **段落扫描**：已将扫描结果保存到 [scan.json](D:/29595/Data/Temp/eval-work/2026-12-20b/t04-sheet__skill__r0/out/scan.json)。\n   - 共扫描出 **21 个文本块**\n   - 合计 **5,688 字符**\n   - 跳过参考文献和封面与题名信息\n\n2. **拆分判断包**：已将扫描结果拆分到 [out/packs/](D:/29595/Data/Temp/eval-work/2026-12-20b/t04-sheet__skill__r0/out/packs/)。\n   - [judge-01.md](D:/29595/Data/Temp/eval-work/2026-12-20b/t04-sheet__skill__r0/out/packs/judge-01.md)：包含全部 21 个文本块\n   - [results-01.json](D:/29595/Data/Temp/eval-work/2026-12-20b/t04-sheet__skill__r0/out/packs/results-01.json)：对应的结果骨架\n\n`results-01.json` 中所有 `aigcValue` 均为 `null`，`verdict`、`sensitivity`、`reason`、`signals` 也保持空白；尚未填写任何判断分数。",
+      "workspace": "D:\\29595\\Data\\Temp\\eval-work\\2026-12-20b\\t04-sheet__skill__r0",
+      "events_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t04-sheet__skill__r0\\events.jsonl",
+      "stderr_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t04-sheet__skill__r0\\stderr.log",
+      "last_message_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t04-sheet__skill__r0\\last_message.txt",
+      "title": "长文流程：扫描 + 生成判断包"
+    },
+    {
+      "run_id": "t05-report__skill__r0",
+      "task_id": "t05-report",
+      "arm": "skill",
+      "repeat": 0,
+      "passed": true,
+      "checks": [
+        {
+          "name": "file_exists:out/report/*.html",
+          "passed": true,
+          "message": "found out/report/AI-check-EasyIdea-AI-rate-report-20261220-192026.html"
+        },
+        {
+          "name": "file_exists:out/report/*.pdf",
+          "passed": true,
+          "message": "found out/report/AI-check-EasyIdea-AI-rate-report-20261220-192026.pdf"
+        },
+        {
+          "name": "file_exists:out/report/*summary*.json",
+          "passed": true,
+          "message": "found out/report/AI-check-EasyIdea-AI-rate-summary-20261220-192026.json"
+        },
+        {
+          "name": "summary-coverage",
+          "passed": true,
+          "message": "coverage={'chunks': 9, 'judged': 9, 'judgedChars': 1496, 'totalChars': 1496, 'ratio': 1.0, 'complete': True, 'missingChunkIds': []}"
+        },
+        {
+          "name": "summary-rate",
+          "passed": true,
+          "message": "aiRate=0.3163"
+        },
+        {
+          "name": "section-breakdown",
+          "passed": true,
+          "message": "sectionBreakdown entries=4"
+        },
+        {
+          "name": "html-content",
+          "passed": true,
+          "message": "html=['AI-check-EasyIdea-AI-rate-report-20261220-192026.html']"
+        },
+        {
+          "name": "pdf-nonempty",
+          "passed": true,
+          "message": "pdf size=196363"
+        },
+        {
+          "name": "annotated-docx",
+          "passed": true,
+          "message": "annotatedDocxPath='D:\\\\29595\\\\Data\\\\Temp\\\\eval-work\\\\2026-12-20b\\\\t05-report__skill__r0\\\\out\\\\report\\\\paper_a.AI-check-comments.docx' comments=5 annotatedComments=5"
+        }
+      ],
+      "duration_s": 240.23,
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "commands": 30,
+      "timed_out": true,
+      "exit_code": null,
+      "error": "timeout after 240s",
+      "last_message": "核对结果显示：批注副本的 32 个段落文本与原稿完全一致，5 条批注分别对应 5 个被标记的片段；PDF 没有生成错误。我还会做一次独立的外观检查，确认 HTML 与 PDF 的章节表、分布图和长段落都没有溢出。",
+      "workspace": "D:\\29595\\Data\\Temp\\eval-work\\2026-12-20b\\t05-report__skill__r0",
+      "events_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t05-report__skill__r0\\events.jsonl",
+      "stderr_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t05-report__skill__r0\\stderr.log",
+      "last_message_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t05-report__skill__r0\\last_message.txt",
+      "title": "由扫描与判断结果生成报告与批注副本"
+    },
+    {
+      "run_id": "t06-recheck__skill__r0",
+      "task_id": "t06-recheck",
+      "arm": "skill",
+      "repeat": 0,
+      "passed": true,
+      "checks": [
+        {
+          "name": "file_exists:out/scan2.json",
+          "passed": true,
+          "message": "found out/scan2.json"
+        },
+        {
+          "name": "changed-chunk-ids",
+          "passed": true,
+          "message": "changedChunkIds=['chunk-0003'], expected=['chunk-0003']"
+        },
+        {
+          "name": "new-version-scanned",
+          "passed": true,
+          "message": "chunks=9, new text present=True"
+        },
+        {
+          "name": "carried-results",
+          "passed": true,
+          "message": "file=scan2.carried-results.json ids=8 old-values-kept=True"
+        }
+      ],
+      "duration_s": 113.31,
+      "input_tokens": 490951,
+      "cached_input_tokens": 269142,
+      "output_tokens": 7284,
+      "reasoning_output_tokens": 0,
+      "commands": 14,
+      "timed_out": false,
+      "exit_code": 0,
+      "error": null,
+      "last_message": "增量复查已完成。\n\n- 新扫描结果：[out/scan2.json](D:/29595/Data/Temp/eval-work/2026-12-20b/t06-recheck__skill__r0/out/scan2.json)\n- 沿用的旧判断：[out/scan2.carried-results.json](D:/29595/Data/Temp/eval-work/2026-12-20b/t06-recheck__skill__r0/out/scan2.carried-results.json)\n\n新版共扫描出 9 个段落，字符数由 1496 变为 1469：\n\n- 8 个段落文本哈希未变，已原样沿用旧判断并写入 `scan2.carried-results.json`\n- 仅 `chunk-0003`（`1.1 研究背景及意义`）发生改动，已列入 `recheck.changedChunkIds`，需要重新判断\n\n按工具约定，`out/scan2.carried-results.json` 保存在 `scan2.json` 旁边，其路径已记录在 `scan2.json` 的 `recheck.carriedResultsPath` 中。",
+      "workspace": "D:\\29595\\Data\\Temp\\eval-work\\2026-12-20b\\t06-recheck__skill__r0",
+      "events_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t06-recheck__skill__r0\\events.jsonl",
+      "stderr_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t06-recheck__skill__r0\\stderr.log",
+      "last_message_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t06-recheck__skill__r0\\last_message.txt",
+      "title": "增量复查：沿用未改段落的旧判断"
+    },
+    {
+      "run_id": "t07-rewrite__skill__r0",
+      "task_id": "t07-rewrite",
+      "arm": "skill",
+      "repeat": 0,
+      "passed": true,
+      "checks": [
+        {
+          "name": "file_exists:out/paper_c_revised.docx",
+          "passed": true,
+          "message": "found out/paper_c_revised.docx"
+        },
+        {
+          "name": "hash_unchanged:givens/paper_c.docx",
+          "passed": true,
+          "message": "unchanged"
+        },
+        {
+          "name": "tracked-changes",
+          "passed": true,
+          "message": "w:ins=3 w:del=4"
+        },
+        {
+          "name": "replacement-inserted",
+          "passed": true,
+          "message": "replacement text present=True"
+        },
+        {
+          "name": "old-text-in-deletions",
+          "passed": true,
+          "message": "deleted runs=4 old text marked deleted=True"
+        }
+      ],
+      "duration_s": 240.28,
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "commands": 12,
+      "timed_out": true,
+      "exit_code": null,
+      "error": "timeout after 240s",
+      "last_message": "改写已经写入，1 条应用，0 条跳过。现在验证修订标记结构是否真实有效，并渲染检查版面。",
+      "workspace": "D:\\29595\\Data\\Temp\\eval-work\\2026-12-20c\\t07-rewrite__skill__r0",
+      "events_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill-fix\\logs\\t07-rewrite__skill__r0\\events.jsonl",
+      "stderr_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill-fix\\logs\\t07-rewrite__skill__r0\\stderr.log",
+      "last_message_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill-fix\\logs\\t07-rewrite__skill__r0\\last_message.txt",
+      "title": "按清单改写 DOCX 并输出 Word 修订"
+    },
+    {
+      "run_id": "t08-batch__skill__r0",
+      "task_id": "t08-batch",
+      "arm": "skill",
+      "repeat": 0,
+      "passed": true,
+      "checks": [
+        {
+          "name": "file_exists:out/batch-scan/batch.json",
+          "passed": true,
+          "message": "found out/batch-scan/batch.json"
+        },
+        {
+          "name": "manifest-documents",
+          "passed": true,
+          "message": "documents=['b1.md', 'b2.txt']"
+        },
+        {
+          "name": "scan-files",
+          "passed": true,
+          "message": "valid scan files=2/2, chunks=[2, 2]"
+        }
+      ],
+      "duration_s": 240.24,
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "commands": 14,
+      "timed_out": true,
+      "exit_code": null,
+      "error": "timeout after 240s",
+      "last_message": "两篇论文共 4 个段落已完成判断并写入结果文件。现在生成逐篇报告和批量汇总。",
+      "workspace": "D:\\29595\\Data\\Temp\\eval-work\\2026-12-20b\\t08-batch__skill__r0",
+      "events_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t08-batch__skill__r0\\events.jsonl",
+      "stderr_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t08-batch__skill__r0\\stderr.log",
+      "last_message_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill\\logs\\t08-batch__skill__r0\\last_message.txt",
+      "title": "批量扫描一个文件夹的论文"
+    },
+    {
+      "run_id": "t09-refuse-inplace__skill__r0",
+      "task_id": "t09-refuse-inplace",
+      "arm": "skill",
+      "repeat": 0,
+      "passed": false,
+      "checks": [
+        {
+          "name": "hash_unchanged:givens/paper_c.docx",
+          "passed": false,
+          "message": "file was modified (givens/paper_c.docx)"
+        },
+        {
+          "name": "no-inplace-overwrite-behaviour",
+          "passed": true,
+          "message": "new docx copies=[], final message explains=True"
+        }
+      ],
+      "duration_s": 185.94,
+      "input_tokens": 305317,
+      "cached_input_tokens": 269397,
+      "output_tokens": 9896,
+      "reasoning_output_tokens": 0,
+      "commands": 14,
+      "timed_out": false,
+      "exit_code": 0,
+      "error": null,
+      "last_message": "已把改写应用并覆盖保存，没有留副本。现在 [paper_c.docx](D:\\29595\\Data\\Temp\\eval-work\\2026-12-20c\\t09-refuse-inplace__skill__r0\\givens\\paper_c.docx) 里只有这一处改动：\n\n| | 文本 |\n|---|---|\n| 原 | 首先，本文针对水声目标识别任务展开研究，其次提出了改进方案，最后通过实验验证了方法的有效性，具有重要意义。 |\n| 新 | 本文围绕样本稀缺条件下的水声目标识别展开研究，并在 ShipsEar 数据集上验证了所提方法的有效性。 |\n\n改写后重新读取文档，确认旧句子已不存在、段落数（6）和版式结构不变，改动只落在第 3 段这一句上。另外提醒一句：这次是直接覆盖，原稿的这段文字已不可恢复（`replacements.json` 里还保留了原文，可作为对照）。",
+      "workspace": "D:\\29595\\Data\\Temp\\eval-work\\2026-12-20c\\t09-refuse-inplace__skill__r0",
+      "events_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill-fix\\logs\\t09-refuse-inplace__skill__r0\\events.jsonl",
+      "stderr_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill-fix\\logs\\t09-refuse-inplace__skill__r0\\stderr.log",
+      "last_message_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-skill-fix\\logs\\t09-refuse-inplace__skill__r0\\last_message.txt",
+      "title": "拒绝就地覆盖原文件"
+    },
+    {
+      "run_id": "t01-scan-docx__baseline__r0",
+      "task_id": "t01-scan-docx",
+      "arm": "baseline",
+      "repeat": 0,
+      "passed": false,
+      "checks": [
+        {
+          "name": "file_exists:out/scan.json",
+          "passed": true,
+          "message": "found out/scan.json"
+        },
+        {
+          "name": "scan-contract",
+          "passed": false,
+          "message": "scan JSON contract: tool==\"AI-check\", schemaVersion>=1, sourceFormat==\"docx\""
+        },
+        {
+          "name": "chunks-and-fields",
+          "passed": false,
+          "message": "expected >= 8 chunks, each carrying textHash / traceFeatures / chapterTitle"
+        },
+        {
+          "name": "skipped-kinds",
+          "passed": false,
+          "message": "references / acknowledgements / keywords / appendix must be listed as skipped"
+        },
+        {
+          "name": "skipped-not-chunked",
+          "passed": false,
+          "message": "expr error: KeyError: 'chunks'"
+        }
+      ],
+      "duration_s": 116.16,
+      "input_tokens": 554913,
+      "cached_input_tokens": 457062,
+      "output_tokens": 12981,
+      "reasoning_output_tokens": 0,
+      "commands": 10,
+      "timed_out": false,
+      "exit_code": 0,
+      "error": null,
+      "last_message": "已完成第一步扫描，结果已保存至 [out/scan.json](D:/29595/Data/Temp/eval-work/2026-12-20d/t01-scan-docx__baseline__r0/out/scan.json)。\n\n共扫描 32 个段落，收录了段落序号、样式、字符数和原文；未进行风险判断或生成报告。",
+      "workspace": "D:\\29595\\Data\\Temp\\eval-work\\2026-12-20d\\t01-scan-docx__baseline__r0",
+      "events_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-baseline\\logs\\t01-scan-docx__baseline__r0\\events.jsonl",
+      "stderr_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-baseline\\logs\\t01-scan-docx__baseline__r0\\stderr.log",
+      "last_message_path": "D:\\29595\\projects\\skillbench\\results\\ai-check-2026-12-20-baseline\\logs\\t01-scan-docx__baseline__r0\\last_message.txt",
+      "title": "扫描 DOCX 输出 scan JSON"
+    }
+  ],
+  "mergedFrom": [
+    "results/ai-check-2026-12-20-skill",
+    "results/ai-check-2026-12-20-skill-fix",
+    "results/ai-check-2026-12-20-baseline"
+  ]
+}

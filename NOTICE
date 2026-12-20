@@ -1,0 +1,7 @@
+NOTICE
+
+`suites/ai-check/skill/` is a vendored snapshot of the "ai-check" Agent Skill
+from https://github.com/HoneyMeta/ai-check-skills at commit
+9f12d3fa8048e38ea360ea499d651ea8d850d8fd (MIT License, see
+suites/ai-check/skill/LICENSE). It is included only as the subject under test
+for the ai-check evaluation suite; all modifications live outside that folder.

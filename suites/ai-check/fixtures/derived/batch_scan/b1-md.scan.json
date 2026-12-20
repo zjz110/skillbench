@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "tool": "AI-check",
+  "sourcePath": "D:\\29595\\projects\\skillbench\\suites\\ai-check\\fixtures\\batch\\b1.md",
+  "sourceFormat": "md",
+  "documentTitle": "b1",
+  "author": "unknown",
+  "createdAt": "2026-12-20T18:29:02+08:00",
+  "totalChars": 88,
+  "chunking": {
+    "maxCharsPerChunk": 900,
+    "minReportChars": 24
+  },
+  "chunks": [
+    {
+      "chunkId": "chunk-0001",
+      "sectionType": "abstract",
+      "sectionTitle": "摘 要",
+      "text": "本文针对水声目标识别中的样本稀缺问题，提出了一种基于原型网络的小样本识别方法。",
+      "charCount": 39,
+      "importance": "high",
+      "traceFeatures": {
+        "riskSignals": [],
+        "mitigatingSignals": [
+          "具体证据:限定或取舍"
+        ],
+        "templatePhrases": [],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 1,
+        "sentenceLengthVariance": 0.0,
+        "sentenceLengthCV": 0.0,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [
+          "限定或取舍"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": []
+      },
+      "chapterTitle": "摘 要",
+      "sectionPath": [
+        "摘 要"
+      ],
+      "lang": "zh",
+      "sectionRole": "abstract",
+      "textHash": "dd74f557ca35"
+    },
+    {
+      "chunkId": "chunk-0002",
+      "sectionType": "body",
+      "sectionTitle": "第一章 绪论",
+      "text": "首先，本文分析了现有方法的不足，其次提出了改进方案，最后通过实验验证了方法的有效性，具有重要意义。",
+      "charCount": 49,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [
+          "模板表达:首先其次最后模板",
+          "连接词密集",
+          "泛化套话:重要意义套话"
+        ],
+        "mitigatingSignals": [],
+        "templatePhrases": [
+          "首先其次最后模板"
+        ],
+        "connectorCount": 3,
+        "connectorDensity": 3.0,
+        "sentenceCount": 1,
+        "sentenceLengthVariance": 0.0,
+        "sentenceLengthCV": 0.0,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 1,
+        "evidenceMarkers": [],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": []
+      },
+      "chapterTitle": "第一章 绪论",
+      "sectionPath": [
+        "第一章 绪论"
+      ],
+      "lang": "zh",
+      "sectionRole": "introduction",
+      "textHash": "0df07158cfae"
+    }
+  ],
+  "skipped": [
+    {
+      "kind": "references",
+      "paragraphs": 1,
+      "chars": 26,
+      "sample": "[1] 张三. 水声目标识别[J]. 声学学报, 2020.",
+      "label": "参考文献"
+    }
+  ],
+  "internalRepetition": []
+}

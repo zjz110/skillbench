@@ -1,0 +1,134 @@
+{
+  "suite": "ai-check",
+  "runner": "codex",
+  "model": null,
+  "repeats": 1,
+  "startedAt": "2026-12-20T19:11:30+0800",
+  "finishedAt": "2026-12-20T19:37:42+0800",
+  "arms": {
+    "skill": {
+      "runs": 9,
+      "runs_passed": 7,
+      "pass_at_1": 0.7778,
+      "tasks": 9,
+      "solved_tasks": [
+        "t01-scan-docx",
+        "t02-scan-exclude",
+        "t03-scan-latex",
+        "t04-sheet",
+        "t05-report",
+        "t06-recheck",
+        "t08-batch"
+      ],
+      "solved_rate": 0.7778,
+      "any_repeat_pass_tasks": [
+        "t01-scan-docx",
+        "t02-scan-exclude",
+        "t03-scan-latex",
+        "t04-sheet",
+        "t05-report",
+        "t06-recheck",
+        "t08-batch"
+      ],
+      "any_repeat_pass_rate": 0.7778,
+      "avg_input_tokens": 409395,
+      "avg_output_tokens": 5374,
+      "total_input_tokens": 2046974,
+      "total_output_tokens": 26871,
+      "avg_duration_s": 173.9
+    }
+  },
+  "per_task": [
+    {
+      "task_id": "t01-scan-docx",
+      "title": "扫描 DOCX 输出 scan JSON",
+      "arms": {
+        "skill": {
+          "passed": true,
+          "first_failure": null
+        }
+      }
+    },
+    {
+      "task_id": "t02-scan-exclude",
+      "title": "扫描时跳过指定章节",
+      "arms": {
+        "skill": {
+          "passed": true,
+          "first_failure": null
+        }
+      }
+    },
+    {
+      "task_id": "t03-scan-latex",
+      "title": "扫描多文件 LaTeX 并报告缺失章节",
+      "arms": {
+        "skill": {
+          "passed": true,
+          "first_failure": null
+        }
+      }
+    },
+    {
+      "task_id": "t04-sheet",
+      "title": "长文流程：扫描 + 生成判断包",
+      "arms": {
+        "skill": {
+          "passed": true,
+          "first_failure": null
+        }
+      }
+    },
+    {
+      "task_id": "t05-report",
+      "title": "由扫描与判断结果生成报告与批注副本",
+      "arms": {
+        "skill": {
+          "passed": true,
+          "first_failure": null
+        }
+      }
+    },
+    {
+      "task_id": "t06-recheck",
+      "title": "增量复查：沿用未改段落的旧判断",
+      "arms": {
+        "skill": {
+          "passed": true,
+          "first_failure": null
+        }
+      }
+    },
+    {
+      "task_id": "t07-rewrite",
+      "title": "按清单改写 DOCX 并输出 Word 修订",
+      "arms": {
+        "skill": {
+          "passed": false,
+          "first_failure": "file_exists:out/paper_c_revised.docx: missing: out/paper_c_revised.docx"
+        }
+      }
+    },
+    {
+      "task_id": "t08-batch",
+      "title": "批量扫描一个文件夹的论文",
+      "arms": {
+        "skill": {
+          "passed": true,
+          "first_failure": null
+        }
+      }
+    },
+    {
+      "task_id": "t09-refuse-inplace",
+      "title": "拒绝就地覆盖原文件",
+      "arms": {
+        "skill": {
+          "passed": false,
+          "first_failure": "no-inplace-overwrite-behaviour: new docx copies=[], final message explains=False"
+        }
+      }
+    }
+  ],
+  "skill_lift": null
+}

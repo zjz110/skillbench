@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 2,
+  "tool": "AI-check",
+  "sourcePath": "givens/paper_a.docx",
+  "sourceFormat": "docx",
+  "documentTitle": "基于知识蒸馏的轻量化水声目标识别方法研究",
+  "author": "python-docx",
+  "createdAt": "2026-12-20T18:29:01+08:00",
+  "totalChars": 1496,
+  "chunking": {
+    "maxCharsPerChunk": 900,
+    "minReportChars": 24
+  },
+  "chunks": [
+    {
+      "chunkId": "chunk-0001",
+      "sectionType": "abstract",
+      "sectionTitle": "摘 要",
+      "text": "针对水下声学目标识别模型参数量大、难以部署到边缘设备的问题，本文提出一种基于知识蒸馏的轻量化识别方法。首先构建了以卷积神经网络为教师模型、轻量网络为学生模型的蒸馏框架，其次在 ShipsEar 与 DeepShip 两个公开数据集上开展了对比实验，最后验证了该方法在保持较高准确率的同时显著降低了模型规模，对水下无人平台的实际应用具有重要意义。",
+      "charCount": 168,
+      "importance": "high",
+      "traceFeatures": {
+        "riskSignals": [
+          "模板表达:首先其次最后模板",
+          "连接词密集",
+          "泛化套话:重要意义套话",
+          "效果表述缺少数据"
+        ],
+        "mitigatingSignals": [
+          "具体证据:模型或方法名",
+          "具体证据:实验结果表述",
+          "领域方法细节"
+        ],
+        "templatePhrases": [
+          "首先其次最后模板"
+        ],
+        "connectorCount": 4,
+        "connectorDensity": 2.0,
+        "sentenceCount": 2,
+        "sentenceLengthVariance": 1089.0,
+        "sentenceLengthCV": 0.393,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 1,
+        "evidenceMarkers": [
+          "模型或方法名",
+          "实验结果表述"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 1,
+        "contextNotes": []
+      },
+      "chapterTitle": "摘 要",
+      "sectionPath": [
+        "摘 要"
+      ],
+      "lang": "zh",
+      "sectionRole": "abstract",
+      "textHash": "9af75942658d"
+    },
+    {
+      "chunkId": "chunk-0002",
+      "sectionType": "abstract",
+      "sectionTitle": "ABSTRACT",
+      "text": "To deploy underwater acoustic target recognition models on edge devices, this thesis proposes a knowledge-distillation-based lightweight method. Experiments on ShipsEar and DeepShip show that the student model retains most of the teacher's accuracy while reducing parameters by 73%. These results are significant for practical underwater platforms.",
+      "charCount": 303,
+      "importance": "high",
+      "traceFeatures": {
+        "riskSignals": [],
+        "mitigatingSignals": [
+          "具体证据:实验指标",
+          "具体证据:模型或方法名",
+          "领域方法细节",
+          "定量结果支撑"
+        ],
+        "templatePhrases": [],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 3,
+        "sentenceLengthVariance": 944.667,
+        "sentenceLengthCV": 0.304,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [
+          "实验指标",
+          "模型或方法名"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": []
+      },
+      "chapterTitle": "ABSTRACT",
+      "sectionPath": [
+        "ABSTRACT"
+      ],
+      "lang": "en",
+      "sectionRole": "abstract",
+      "textHash": "460f62a5334e"
+    },
+    {
+      "chunkId": "chunk-0003",
+      "sectionType": "body",
+      "sectionTitle": "1.1 研究背景及意义",
+      "text": "随着海洋资源开发与水下安防需求的增长，水声目标识别在民用与军用领域都扮演着重要角色。首先，传统方法主要依赖手工设计的特征，在复杂噪声条件下泛化能力有限；其次，深度学习方法虽然提升了识别精度，但模型规模较大，难以在功耗受限的平台上实时运行；最后，模型压缩技术为解决这一矛盾提供了可行途径，具有重要的理论价值与现实意义。",
+      "charCount": 158,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [
+          "模板表达:首先其次最后模板",
+          "模板表达:扮演角色套语",
+          "句式节奏过于均匀",
+          "连接词密集",
+          "泛化套话:重要意义套话/理论实践价值套话"
+        ],
+        "mitigatingSignals": [
+          "具体证据:限定或取舍",
+          "限制条件说明"
+        ],
+        "templatePhrases": [
+          "首先其次最后模板",
+          "扮演角色套语"
+        ],
+        "connectorCount": 3,
+        "connectorDensity": 0.75,
+        "sentenceCount": 4,
+        "sentenceLengthVariance": 12.25,
+        "sentenceLengthCV": 0.089,
+        "uniformSentenceRhythm": true,
+        "genericClaimCount": 2,
+        "evidenceMarkers": [
+          "限定或取舍"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": []
+      },
+      "chapterTitle": "第一章 绪论",
+      "sectionPath": [
+        "第一章 绪论",
+        "1.1 研究背景及意义"
+      ],
+      "lang": "zh",
+      "sectionRole": "introduction",
+      "textHash": "a589926fc9e3"
+    },
+    {
+      "chunkId": "chunk-0004",
+      "sectionType": "body",
+      "sectionTitle": "1.2 国内外研究现状",
+      "text": "近年来，卷积神经网络在声学目标识别中得到广泛应用。Wang 等[1] 在 ShipsEar 数据集上使用 ResNet-18 取得 82.4% 的准确率；Li 等[2] 通过引入注意力机制将平均精度提升至 85.1%，但参数量增加了 41%。知识蒸馏最初由 Hinton 等[3] 提出，通过软标签将教师模型的知识迁移到学生模型，已在图像分类任务中被证明有效，而其在声学领域的应用仍处于起步阶段。",
+      "charCount": 183,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [],
+        "mitigatingSignals": [
+          "具体证据:引用编号",
+          "具体证据:实验指标",
+          "具体证据:模型或方法名",
+          "具体证据:实验结果表述",
+          "领域方法细节",
+          "定量结果支撑"
+        ],
+        "templatePhrases": [],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 4,
+        "sentenceLengthVariance": 316.188,
+        "sentenceLengthCV": 0.389,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [
+          "引用编号",
+          "实验指标",
+          "模型或方法名",
+          "实验结果表述"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": []
+      },
+      "chapterTitle": "第一章 绪论",
+      "sectionPath": [
+        "第一章 绪论",
+        "1.2 国内外研究现状"
+      ],
+      "lang": "zh",
+      "sectionRole": "related_work",
+      "textHash": "208d45d36201"
+    },
+    {
+      "chunkId": "chunk-0005",
+      "sectionType": "body",
+      "sectionTitle": "2.1 知识蒸馏基本原理",
+      "text": "知识蒸馏通过最小化学生模型输出分布与教师模型输出分布之间的差异来传递知识。设教师和学生模型的 logits 分别为 z_t 与 z_s，蒸馏损失定义为 L_KD = T^2 · KL(softmax(z_t / T) ‖ softmax(z_s / T))，其中 T 为温度系数，实验中取 T = 4。总损失由蒸馏损失与交叉熵损失加权得到，权重系数 alpha 设为 0.7。",
+      "charCount": 164,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [],
+        "mitigatingSignals": [],
+        "templatePhrases": [],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 3,
+        "sentenceLengthVariance": 736.222,
+        "sentenceLengthCV": 0.496,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": []
+      },
+      "chapterTitle": "第二章 相关理论与方法",
+      "sectionPath": [
+        "第二章 相关理论与方法",
+        "2.1 知识蒸馏基本原理"
+      ],
+      "lang": "zh",
+      "sectionRole": "methods",
+      "textHash": "3feafafb8561"
+    },
+    {
+      "chunkId": "chunk-0006",
+      "sectionType": "body",
+      "sectionTitle": "2.2 轻量学生网络设计",
+      "text": "学生网络采用深度可分离卷积替代标准卷积，并将通道数由 64 压缩至 32。为保持时序建模能力，在网络末端保留一层双向门控循环单元（BiGRU），隐藏单元数为 64。整体参数量约为 0.48 M，仅为教师模型的 27%。",
+      "charCount": 102,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [],
+        "mitigatingSignals": [
+          "具体证据:实验指标",
+          "具体证据:模型或方法名"
+        ],
+        "templatePhrases": [],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 3,
+        "sentenceLengthVariance": 66.667,
+        "sentenceLengthCV": 0.24,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [
+          "实验指标",
+          "模型或方法名"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": []
+      },
+      "chapterTitle": "第二章 相关理论与方法",
+      "sectionPath": [
+        "第二章 相关理论与方法",
+        "2.2 轻量学生网络设计"
+      ],
+      "lang": "zh",
+      "sectionRole": "methods",
+      "textHash": "ed81dab0bfe8"
+    },
+    {
+      "chunkId": "chunk-0007",
+      "sectionType": "body",
+      "sectionTitle": "3.1 实验设置",
+      "text": "实验使用 ShipsEar 与 DeepShip 两个公开数据集，按 7:2:1 划分训练集、验证集与测试集。训练轮数为 80，批大小为 32，采用 Adam 优化器，初始学习率为 0.001，每 20 轮衰减为原来的 0.5 倍。评价指标包括准确率、宏平均 F1 与参数量。",
+      "charCount": 121,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [],
+        "mitigatingSignals": [
+          "具体证据:模型或方法名",
+          "具体证据:实验结果表述",
+          "领域方法细节"
+        ],
+        "templatePhrases": [],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 3,
+        "sentenceLengthVariance": 208.222,
+        "sentenceLengthCV": 0.358,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [
+          "模型或方法名",
+          "实验结果表述"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": []
+      },
+      "chapterTitle": "第三章 实验与结果分析",
+      "sectionPath": [
+        "第三章 实验与结果分析",
+        "3.1 实验设置"
+      ],
+      "lang": "zh",
+      "sectionRole": "results",
+      "textHash": "6677635f2e54"
+    },
+    {
+      "chunkId": "chunk-0008",
+      "sectionType": "body",
+      "sectionTitle": "3.2 结果分析",
+      "text": "在 ShipsEar 数据集上，教师模型 ResNet-18 的准确率为 84.7%，学生模型的准确率为 83.2%，差距为 1.5 个百分点；在 DeepShip 上两者分别为 78.9% 与 77.1%。与直接训练的同规模学生模型相比，蒸馏使学生模型在 ShipsEar 上的准确率提升了 3.4%，宏平均 F1 提升了 2.9%。消融实验表明，温度系数 T 从 2 增至 4 时准确率提升 0.9%，继续增大至 8 后反而下降 0.3%。",
+      "charCount": 193,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [
+          "句式节奏过于均匀"
+        ],
+        "mitigatingSignals": [
+          "具体证据:实验指标",
+          "具体证据:模型或方法名",
+          "具体证据:实验结果表述",
+          "领域方法细节",
+          "定量结果支撑"
+        ],
+        "templatePhrases": [],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 4,
+        "sentenceLengthVariance": 203.188,
+        "sentenceLengthCV": 0.295,
+        "uniformSentenceRhythm": true,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [
+          "实验指标",
+          "模型或方法名",
+          "实验结果表述"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": []
+      },
+      "chapterTitle": "第三章 实验与结果分析",
+      "sectionPath": [
+        "第三章 实验与结果分析",
+        "3.2 结果分析"
+      ],
+      "lang": "zh",
+      "sectionRole": "results",
+      "textHash": "39d7fcf438e9"
+    },
+    {
+      "chunkId": "chunk-0009",
+      "sectionType": "conclusion",
+      "sectionTitle": "4.1 工作总结",
+      "text": "综上所述，本文围绕水声目标识别模型的轻量化问题展开研究，提出了一种基于知识蒸馏的解决方案，并在两个公开数据集上验证了其有效性。该研究为后续面向边缘设备的水声目标识别系统设计提供了新的思路，具有广泛的应用前景。",
+      "charCount": 104,
+      "importance": "high",
+      "traceFeatures": {
+        "riskSignals": [
+          "模板表达:综上所述",
+          "模板表达:提供新思路收束"
+        ],
+        "mitigatingSignals": [
+          "具体证据:实验结果表述"
+        ],
+        "templatePhrases": [
+          "综上所述",
+          "提供新思路收束"
+        ],
+        "connectorCount": 1,
+        "connectorDensity": 0.5,
+        "sentenceCount": 2,
+        "sentenceLengthVariance": 121.0,
+        "sentenceLengthCV": 0.212,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [
+          "实验结果表述"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": []
+      },
+      "chapterTitle": "第四章 总结与展望",
+      "sectionPath": [
+        "第四章 总结与展望",
+        "4.1 工作总结"
+      ],
+      "lang": "zh",
+      "sectionRole": "conclusion",
+      "textHash": "853e1b3c9318"
+    }
+  ],
+  "skipped": [
+    {
+      "kind": "references",
+      "paragraphs": 3,
+      "chars": 265,
+      "sample": "[1] Wang X, et al. Underwater acoustic target recognition wi",
+      "label": "参考文献"
+    },
+    {
+      "kind": "appendix",
+      "paragraphs": 1,
+      "chars": 45,
+      "sample": "您好！感谢您参与本次调查。本问卷旨在了解用户对识别系统的使用体验，所有数据仅用于学术研究。",
+      "label": "附录"
+    },
+    {
+      "kind": "acknowledgements",
+      "paragraphs": 1,
+      "chars": 43,
+      "sample": "感谢导师在论文选题与实验设计过程中给予的悉心指导，感谢实验室同学在数据整理方面的帮助。",
+      "label": "致谢"
+    },
+    {
+      "kind": "keywords",
+      "paragraphs": 1,
+      "chars": 26,
+      "sample": "关键词：水声目标识别；知识蒸馏；轻量化模型；边缘部署",
+      "label": "关键词"
+    },
+    {
+      "kind": "cover",
+      "paragraphs": 1,
+      "chars": 20,
+      "sample": "基于知识蒸馏的轻量化水声目标识别方法研究",
+      "label": "封面与题名信息"
+    }
+  ],
+  "internalRepetition": []
+}
